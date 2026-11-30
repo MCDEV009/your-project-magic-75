@@ -4,7 +4,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ArrowRight, Lock } from 'lucide-react';
-import { RaschSurface } from './RaschSurface';
+import { CertificateDegree } from './CertificateDegree';
 import { LastResultCard } from './LastResultCard';
 import { useLastAttempt } from '@/hooks/useLastAttempt';
 
@@ -23,7 +23,7 @@ export function HeroSection() {
 
   return (
     <section className="home-hero relative isolate overflow-hidden border-b py-12 lg:py-16">
-      <RaschSurface />
+      <CertificateDegree {...last} />
 
       <div className="test-container">
         <div className="relative z-10 grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
