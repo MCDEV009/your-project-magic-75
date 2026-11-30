@@ -79,9 +79,51 @@ gtag("consent", "default", {
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"WebSite","name":"Milliy Sertifikat","url":"https://msmocktest.lovable.app/"}
     </script>
+    <script>
+try{var t=localStorage.getItem("alkharazmiy-theme")||"dark";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(t==="dark")document.documentElement.classList.add("dark");}catch(e){}
+try{if(sessionStorage.getItem("splashSeen"))document.documentElement.classList.add("splash-seen");}catch(e){}
+    </script>
+    <style>
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:hsl(var(--background,0 0% 100%))}
+html.splash-seen #splash{display:none}
+#splash svg{width:min(86vw,720px);height:auto}
+html.dark #splash .l{stroke:#E9EEF3!important}
+@media (prefers-reduced-motion: reduce){#splash *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+    </style>
   </head>
 
   <body>
+    <div id="splash"><svg viewBox="10 -22 360 138" role="img" aria-label="ALKHARAZMIY">
+  <style>
+    .l{fill:none;stroke:#1F2933;stroke-width:4;stroke-linejoin:miter;stroke-miterlimit:2;transform-box:view-box;opacity:0;animation:lt .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(2.5s + .25s + var(--d))}
+    @keyframes lt{from{opacity:0;transform:translateX(var(--dx))}to{opacity:1;transform:none}}
+    .c{transform-box:view-box;transform-origin:158px 46.5px;animation:cm 1s cubic-bezier(.65,0,.25,1) 2.5s both}
+    @keyframes cm{from{transform:translateX(32px) scale(2)}to{transform:none}}
+    .ring{transform-box:view-box;transform-origin:158px 28.5px;animation:rg .55s cubic-bezier(.3,1.6,.5,1) .1s both}
+    @keyframes rg{from{transform:scale(0)}to{transform:scale(1)}}
+    .leg1{stroke-dasharray:1;animation:dr .6s cubic-bezier(.5,0,.8,.6) .8s both}
+    .belt{stroke-dasharray:1;animation:dr .5s ease-out 1.65s both}
+    @keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    .leg2{transform-box:view-box;transform-origin:156.5px 33px;animation:lg .65s cubic-bezier(.5,0,.8,.6) .92s both}
+    @keyframes lg{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  </style>
+  <g class="l" style="--dx:87px;--d:.30s"><path d="M24 66 L34 30 L44 66 M28 54 H40"/></g>
+  <g class="l" style="--dx:65px;--d:.20s"><path d="M55 30 V66 H75"/></g>
+  <g class="l" style="--dx:43px;--d:.10s"><path d="M86 30 V66 M107 30 L88 49 M93 45 L107 66"/></g>
+  <g class="l" style="--dx:20px;--d:0s"><path d="M117 30 V66 M137 30 V66 M117 48 H137"/></g>
+  <g class="c">
+    <path class="leg1" pathLength="1" d="M158.5 33.5 L168 66" fill="none" stroke="#14A3A0" stroke-width="4"/>
+    <polygon class="leg2" points="155.4,32.4 160.6,33.6 147.5,68" fill="#14A3A0"/>
+    <circle class="ring" cx="158" cy="28.5" r="3.8" fill="none" stroke="#E8A317" stroke-width="2.6"/>
+    <path class="belt" pathLength="1" d="M152.5 54 Q158 60 164 54" fill="none" stroke="#E8A317" stroke-width="3"/>
+  </g>
+  <g class="l" style="--dx:-22px;--d:0s"><path d="M179 66 V30 H192 A6.5 6.5 0 0 1 192 43 H179 M187 43 L199 66"/></g>
+  <g class="l" style="--dx:-43px;--d:.10s"><path d="M210 66 L220 30 L230 66 M214 54 H226"/></g>
+  <g class="l" style="--dx:-65px;--d:.20s"><path d="M241 30 H261 L241 66 H261"/></g>
+  <g class="l" style="--dx:-87px;--d:.30s"><path d="M272 66 V30 L282 50 L292 30 V66"/></g>
+  <g class="l" style="--dx:-108px;--d:.40s"><path d="M313 30 V66"/></g>
+  <g class="l" style="--dx:-130px;--d:.50s"><path d="M334 30 L344 47 L354 30 M344 47 V66"/></g>
+</svg></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

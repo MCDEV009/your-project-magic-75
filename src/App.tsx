@@ -3,6 +3,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Suspense } from "react";
+import { CompassLoader, NavigationLoader } from "@/components/common/CompassLoader";
 import { AuthProvider } from "@/hooks/useAuth";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
@@ -44,6 +46,8 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <NavigationLoader />
+            <Suspense fallback={<CompassLoader inline />}>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/dashboard" element={
@@ -81,6 +85,7 @@ const App = () => (
               } />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
             <CookieBanner />
             <FeedbackWidget />
           </BrowserRouter>
