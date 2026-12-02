@@ -64,6 +64,13 @@
       "when": 1795436224125,
       "tag": "0008_create_feedback",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796212464585,
+      "tag": "0009_ai_hub_tables",
+      "breakpoints": true
     }
   ]
 }
