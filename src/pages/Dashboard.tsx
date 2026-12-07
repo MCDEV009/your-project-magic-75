@@ -254,8 +254,8 @@ function DashboardContent() {
                 <WalletIcon className="h-4 w-4" />
                 Hamyon
               </Button>
-              <Button onClick={() => navigate('/tests')} className="gradient-primary border-0 shadow-soft hover:shadow-glow transition-shadow gap-2">
-                Yangi test boshlash
+              <Button onClick={() => navigate('/ai')} className="gradient-primary border-0 shadow-soft hover:shadow-glow transition-shadow gap-2">
+                AI markaz
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
@@ -370,7 +370,7 @@ function DashboardContent() {
                 <div className="text-center py-12 text-muted-foreground">
                   <FileText className="h-12 w-12 mx-auto mb-3 opacity-50" />
                   <p className="font-medium">Hali test ishlanmagan</p>
-                  <p className="text-sm mt-1">Testlarni boshlash uchun "Yangi test boshlash" tugmasini bosing</p>
+                  <p className="text-sm mt-1">Testlarni boshlash uchun "AI markaz" tugmasini bosing</p>
                 </div>
               ) : filteredAttempts.length === 0 ? (
                 <div className="text-center py-12 text-muted-foreground">

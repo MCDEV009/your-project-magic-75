@@ -2,14 +2,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Suspense } from "react";
 import { CompassLoader, NavigationLoader } from "@/components/common/CompassLoader";
 import { AuthProvider } from "@/hooks/useAuth";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import Index from "./pages/Index";
-import TestsPage from "./pages/TestsPage";
+import AIHub from "./pages/AIHub";
 import TestEntry from "./pages/TestEntry";
 import TestInterface from "./pages/TestInterface";
 import Results from "./pages/Results";
@@ -55,7 +55,8 @@ const App = () => (
                   <Dashboard />
                 </ProtectedRoute>
               } />
-              <Route path="/tests" element={<TestsPage />} />
+              <Route path="/tests" element={<Navigate to="/ai" replace />} />
+              <Route path="/ai" element={<AIHub />} />
               <Route path="/enter/:testId" element={<TestEntry />} />
               <Route path="/test/:attemptId" element={<TestInterface />} />
               <Route path="/results/:attemptId" element={<Results />} />

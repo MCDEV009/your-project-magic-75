@@ -82,7 +82,7 @@ export function Header() {
           <nav aria-label="Asosiy navigatsiya" className="order-last flex w-full items-center gap-1 overflow-x-auto border-t border-border/60 pt-2 lg:order-none lg:w-auto lg:border-0 lg:pt-0">
             {[
               { to: '/', label: 'Bosh sahifa' },
-              { to: '/tests', label: t('publicTests') },
+              { to: '/ai', label: t('aiHub') },
               { to: '/live', label: 'Live imtihon' },
               { to: '/pricing', label: 'Tariflar' },
               { to: '/about', label: t('about') },

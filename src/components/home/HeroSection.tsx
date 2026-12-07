@@ -44,8 +44,8 @@ export function HeroSection() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" onClick={() => navigate('/tests')} className="h-12 px-6">
-                {t('publicTests')}
+              <Button size="lg" onClick={() => navigate('/ai')} className="h-12 px-6">
+                {t('aiHub')}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <Button size="lg" variant="outline" onClick={() => navigate('/live')} className="h-12 px-6">

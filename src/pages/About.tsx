@@ -127,10 +127,10 @@ function AboutContent() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
                   size="lg"
-                  onClick={() => navigate('/tests')}
+                  onClick={() => navigate('/ai')}
                   className="gradient-primary border-0 shadow-soft hover:shadow-glow transition-all text-lg px-8 h-14"
                 >
-                  {t('publicTests')}
+                  {t('aiHub')}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
                 <Button
@@ -256,15 +256,15 @@ function AboutContent() {
               <div className="relative">
                 <h2 className="text-3xl font-bold mb-4">Boshlashga tayyormisiz?</h2>
                 <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-                  Bugun ochiq testlardan birini ishlab ko\'ring va imtihonga tayyorgarlikni yangi
+                  AI markazda mashq qiling va imtihonga tayyorgarlikni yangi
                   darajaga olib chiqing.
                 </p>
                 <Button
                   size="lg"
-                  onClick={() => navigate('/tests')}
+                  onClick={() => navigate('/ai')}
                   className="gradient-primary border-0 shadow-soft hover:shadow-glow transition-all text-lg px-8 h-14"
                 >
-                  Testlarni ko\'rish
+                  AI markazga o‘tish
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </div>
