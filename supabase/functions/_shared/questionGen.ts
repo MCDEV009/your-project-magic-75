@@ -89,3 +89,21 @@ export function extractJsonFromResponse(response: string): unknown {
   }
 }
 
+
+/** Gold examples shared by the admin generator and student practice. No answer keys. */
+export async function goldExamplePrompt(client: import('npm:@supabase/supabase-js@2').SupabaseClient, topic?: string, count = 6): Promise<string> {
+  try {
+    const { data, error } = await client.from('question_bank').select('id,topic,text,options').eq('subject_key','matematika').eq('quality','gold').eq('q_type','mcq');
+    if (error) throw error;
+    const shuffle = <T,>(rows: T[]): T[] => {
+      const a = [...rows]; for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a;
+    };
+    const rows = data ?? [];
+    const preferred = rows.filter(r => topic && r.topic?.toLowerCase().includes(topic.toLowerCase()));
+    const ids = new Set(preferred.map(r => r.id));
+    const chosen = [...shuffle(preferred), ...shuffle(rows.filter(r => !ids.has(r.id)))].slice(0,count);
+    console.log(`Question bank: ${chosen.length} mcq examples used (practice)`);
+    if (!chosen.length) return MATH_STATIC_EXAMPLES;
+    return `REAL EXAM EXAMPLES. Use only for style; never copy. The answers are intentionally omitted.\n` + chosen.map(r => JSON.stringify({topic:r.topic,text:r.text,options:r.options})).join('\n');
+  } catch (e) { console.warn('Question bank unavailable', e); return MATH_STATIC_EXAMPLES; }
+}
