@@ -8,6 +8,7 @@
 
 - [x] Database tables for tutor chat, study plans, mistake explanations, daily usage limits
 - [x] Shared helpers (auth, limits, AI call, question generation)
+- [x] Redeploy and verify math generation: 2 single-choice, 1 written; logs confirm 6 MCQ / 3 open bank examples
 - [ ] Edge functions ai-tutor, ai-study-plan, ai-explain-mistake, ai-practice
 - [ ] AIHub page, /tests → /ai redirect, header/About/home/Dashboard links
 - [ ] "AI tushuntirsin" button on results page
