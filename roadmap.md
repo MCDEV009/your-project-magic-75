@@ -10,6 +10,6 @@
 - [x] Shared helpers (auth, limits, AI call, question generation)
 - [x] Redeploy and verify math generation: 2 single-choice, 1 written; logs confirm 6 MCQ / 3 open bank examples
 - [x] Edge functions ai-tutor, ai-study-plan, ai-explain-mistake, ai-practice (deployed; authenticated and unauthenticated requests verified)
-- [ ] AIHub page, /tests → /ai redirect, header/About/home/Dashboard links
-- [ ] "AI tushuntirsin" button on results page
-- [ ] Preview testing
+- [x] AIHub page, /tests → /ai redirect, header/About/home/Dashboard links
+- [x] "AI tushuntirsin" button on results page (built; not exercised with a real wrong answer)
+- [ ] Preview testing — logged-out /ai and /tests redirect done at 1280 and 390px; signed-in tool runs and Results button still unchecked

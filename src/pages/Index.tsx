@@ -4,8 +4,14 @@ import { Helmet } from 'react-helmet-async';
 import { Header } from '@/components/layout/Header';
 import { HeroSection } from '@/components/home/HeroSection';
 import { PublicTestList } from '@/components/home/PublicTestList';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const Index = () => {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash === '#tests') document.getElementById('tests')?.scrollIntoView({ behavior: 'smooth' });
+  }, [hash]);
   return (
     <LanguageProvider>
       <Helmet>
@@ -21,7 +27,7 @@ const Index = () => {
         <Header />
         <main className="flex-1">
           <HeroSection />
-          <PublicTestList />
+          <div id="tests" className="scroll-mt-20"><PublicTestList /></div>
         </main>
         <footer className="border-t py-8">
           <div className="test-container text-center text-sm text-muted-foreground">

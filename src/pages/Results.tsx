@@ -19,6 +19,8 @@ import { PracticeQuestionsCard, type PracticeCardHandle } from '@/components/res
 import { Trophy, CheckCircle, XCircle, Home, RotateCcw, ChevronDown, ChevronUp, Loader2, PenLine, CheckSquare, Download } from 'lucide-react';
 import { exportResultsPdf } from '@/lib/pdfExport';
 import { toast } from 'sonner';
+import { useAuth } from '@/hooks/useAuth';
+import { MistakeExplanation } from '@/components/ai/MistakeExplanation';
 import { LiveGate } from '@/components/results/LiveGate';
 
 function ResultsContent() {
@@ -26,6 +28,7 @@ function ResultsContent() {
   const navigate = useNavigate();
   const location = useLocation();
   const { t, language } = useLanguage();
+  const { user } = useAuth();
   const participantId =
     (location.state as { participantId?: string } | null)?.participantId ??
     (attemptId ? localStorage.getItem(`tia:pid:${attemptId}`) : null);
@@ -458,6 +461,9 @@ function ResultsContent() {
                             );
                           })}
                         </div>
+                        {user && !isCorrect && userAnswer !== undefined && userAnswer !== null && (
+                          <div className="mt-4"><MistakeExplanation attemptId={attempt.id} questionId={question.id} /></div>
+                        )}
                       </CardContent>
                     )}
                   </Card>
